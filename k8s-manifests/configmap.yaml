@@ -4,6 +4,6 @@ metadata:
   name: calc-config
   namespace: lab5
 data:
-  APP_PORT: "5000"
+  APP_PORT: "8080"
   APP_DEBUG: "true"
   GREETING_MSG: "Welcome to Python Calculator in K8s!"

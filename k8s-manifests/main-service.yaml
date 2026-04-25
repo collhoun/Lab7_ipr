@@ -3,10 +3,13 @@ kind: Service
 metadata:
   name: main-service
   namespace: lab5
+  labels:
+    app: main
 spec:
   selector:
     app: main
   ports:
-  - port: 5000
-    targetPort: 5000
+   - port: 8080
+     targetPort: 8080
+     name: metrics
   type: ClusterIP

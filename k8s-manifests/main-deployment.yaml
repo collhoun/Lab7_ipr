@@ -21,15 +21,13 @@ spec:
         - name: main
           image: my-calculator:v1
           imagePullPolicy: IfNotPresent
-          ports:
-          - containerPort: 5000
+           ports:
+           - containerPort: 8080
+             name: metrics
           env:
        # Берем значение из ConfigMap
            - name: PORT
-             valueFrom:
-               configMapKeyRef:
-                 name: calc-config
-                 key: APP_PORT
+             value: "8080"
            - name: APP_DEBUG
              valueFrom:
                configMapKeyRef:
@@ -40,6 +38,8 @@ spec:
                configMapKeyRef:
                  name: calc-config
                  key: GREETING_MSG
+           - name: OTEL_EXPORTER_OTLP_ENDPOINT
+             value: "http://tempo:4317"
        # Берем значение из Secret
            - name: SECRET_TOKEN
              valueFrom:
